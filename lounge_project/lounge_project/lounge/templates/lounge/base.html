@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Members-Only Lounge{% endblock %}</title>
+  <style>
+    :root { --bg:#14121c; --card:#1f1b2e; --gold:#d4af37; --text:#f1eee6; --muted:#a39fb3; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+           background:radial-gradient(circle at top,#2a2440,var(--bg)); color:var(--text);
+           font-family:Georgia,'Times New Roman',serif; }
+    .card { background:var(--card); border:1px solid var(--gold); border-radius:12px;
+            padding:2.2rem 2.5rem; width:100%; max-width:420px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+    h1 { margin:0 0 .3rem; color:var(--gold); font-weight:normal; letter-spacing:.05em; }
+    p.sub { margin:0 0 1.5rem; color:var(--muted); }
+    label { display:block; margin:1rem 0 .3rem; font-size:.9rem; color:var(--muted); }
+    input[type=text], input[type=password] { width:100%; padding:.65rem; border-radius:6px;
+            border:1px solid #4a4468; background:#14121c; color:var(--text); font-size:1rem; }
+    button { margin-top:1.5rem; width:100%; padding:.7rem; border:0; border-radius:6px;
+             background:var(--gold); color:#14121c; font-size:1rem; font-weight:bold; cursor:pointer; }
+    .msg { padding:.6rem .8rem; border-radius:6px; margin-bottom:1rem; font-size:.9rem; }
+    .msg.error { background:#4a1f2a; border:1px solid #c0475f; }
+    .msg.success { background:#1f3a2a; border:1px solid #47c070; }
+    .wide { max-width:640px; }
+    ul.perks { padding-left:1.1rem; line-height:1.8; }
+  </style>
+</head>
+<body>
+  <main class="card {% block cardclass %}{% endblock %}">
+    {% if messages %}
+      {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

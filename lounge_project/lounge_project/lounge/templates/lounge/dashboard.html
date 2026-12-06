@@ -1,0 +1,23 @@
+{% extends 'lounge/base.html' %}
+{% block title %}Dashboard · Members-Only Lounge{% endblock %}
+{% block cardclass %}wide{% endblock %}
+{% block content %}
+  <h1>Welcome to the Lounge, {{ user.get_username }}</h1>
+  <p class="sub">
+    You are signed in{% if user.is_superuser %} as an administrator{% endif %}.
+    Last login: {{ user.last_login|date:"M d, Y H:i" }}
+  </p>
+
+  <h3>Member Perks</h3>
+  <ul class="perks">
+    <li>Private reading room</li>
+    <li>Complimentary refreshments</li>
+    <li>Members-only events calendar</li>
+  </ul>
+
+  <!-- Logout is a POST (with CSRF token) so other sites can't sign users out. -->
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Log Out</button>
+  </form>
+{% endblock %}
